@@ -1,7 +1,10 @@
 import tkinter as tk
+from tkinter import messagebox
+from main import WebAutomation
 
 class App:
     def __init__(self, root):
+        self.web_automation = WebAutomation()
         self.root = root
         self.root.title("Web Automation GUI")
 
@@ -46,10 +49,19 @@ class App:
         tk.Button(self.button_frame, text="Close Browser", command=self.close_browser).grid(row=0, column=1, padx=5)
 
     def submit_data(self):
-        pass
+        username = self.entry_username.get()
+        password = self.entry_password.get()
+        full_name = self.entry_fullname.get()
+        email = self.entry_email.get()
+        current_address = self.entry_current_address.get()
+        permanent_address = self.entry_permanent_address.get()
+
+        self.web_automation.login(username, password)
+        self.web_automation.fill_form(full_name, email, current_address, permanent_address)
 
     def close_browser(self):
-        pass
+        self.web_automation.close()
+        messagebox.showinfo("Browser Close", "Submitted Successfully!")
 
 
 
